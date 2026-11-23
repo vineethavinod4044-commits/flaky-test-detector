@@ -1,0 +1,51 @@
+test_id,test_name,module,status,execution_time,run_date
+TC001,Login with valid credentials,Authentication,Pass,1.2,2024-01-05
+TC001,Login with valid credentials,Authentication,Pass,1.3,2024-01-06
+TC001,Login with valid credentials,Authentication,Fail,1.1,2024-01-07
+TC001,Login with valid credentials,Authentication,Pass,1.4,2024-01-08
+TC001,Login with valid credentials,Authentication,Fail,1.2,2024-01-09
+TC002,Login with invalid password,Authentication,Pass,0.9,2024-01-05
+TC002,Login with invalid password,Authentication,Pass,0.8,2024-01-06
+TC002,Login with invalid password,Authentication,Pass,1.0,2024-01-07
+TC002,Login with invalid password,Authentication,Pass,0.9,2024-01-08
+TC002,Login with invalid password,Authentication,Pass,0.85,2024-01-09
+TC003,Add product to cart,Cart,Pass,2.1,2024-01-05
+TC003,Add product to cart,Cart,Fail,2.3,2024-01-06
+TC003,Add product to cart,Cart,Pass,2.0,2024-01-07
+TC003,Add product to cart,Cart,Fail,2.2,2024-01-08
+TC003,Add product to cart,Cart,Pass,2.1,2024-01-09
+TC004,Remove product from cart,Cart,Pass,1.5,2024-01-05
+TC004,Remove product from cart,Cart,Pass,1.6,2024-01-06
+TC004,Remove product from cart,Cart,Pass,1.4,2024-01-07
+TC004,Remove product from cart,Cart,Pass,1.5,2024-01-08
+TC004,Remove product from cart,Cart,Pass,1.55,2024-01-09
+TC005,Checkout with valid details,Checkout,Pass,3.2,2024-01-05
+TC005,Checkout with valid details,Checkout,Fail,3.5,2024-01-06
+TC005,Checkout with valid details,Checkout,Fail,3.1,2024-01-07
+TC005,Checkout with valid details,Checkout,Pass,3.3,2024-01-08
+TC005,Checkout with valid details,Checkout,Fail,3.4,2024-01-09
+TC006,Apply discount coupon,Checkout,Pass,1.8,2024-01-05
+TC006,Apply discount coupon,Checkout,Pass,1.7,2024-01-06
+TC006,Apply discount coupon,Checkout,Pass,1.9,2024-01-07
+TC006,Apply discount coupon,Checkout,Pass,1.8,2024-01-08
+TC006,Apply discount coupon,Checkout,Pass,1.75,2024-01-09
+TC007,Search product by name,Search,Pass,1.1,2024-01-05
+TC007,Search product by name,Search,Fail,1.3,2024-01-06
+TC007,Search product by name,Search,Pass,1.0,2024-01-07
+TC007,Search product by name,Search,Fail,1.2,2024-01-08
+TC007,Search product by name,Search,Pass,1.1,2024-01-09
+TC008,Filter products by price,Search,Pass,1.4,2024-01-05
+TC008,Filter products by price,Search,Pass,1.5,2024-01-06
+TC008,Filter products by price,Search,Pass,1.3,2024-01-07
+TC008,Filter products by price,Search,Pass,1.4,2024-01-08
+TC008,Filter products by price,Search,Pass,1.45,2024-01-09
+TC009,Update user profile,Profile,Pass,2.0,2024-01-05
+TC009,Update user profile,Profile,Pass,2.1,2024-01-06
+TC009,Update user profile,Profile,Fail,1.9,2024-01-07
+TC009,Update user profile,Profile,Pass,2.2,2024-01-08
+TC009,Update user profile,Profile,Fail,2.0,2024-01-09
+TC010,Change password,Profile,Pass,1.6,2024-01-05
+TC010,Change password,Profile,Pass,1.7,2024-01-06
+TC010,Change password,Profile,Pass,1.5,2024-01-07
+TC010,Change password,Profile,Pass,1.6,2024-01-08
+TC010,Change password,Profile,Pass,1.65,2024-01-09
