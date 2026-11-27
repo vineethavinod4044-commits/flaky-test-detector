@@ -6,26 +6,28 @@ The Flaky Test Detector & Analytics Dashboard is a Python-based application desi
 
 A flaky test is a test case that produces inconsistent results, sometimes passing and sometimes failing under similar conditions.
 
-This project analyzes historical test execution data and identifies unstable test cases using Python and data analysis techniques. It provides an interactive dashboard to visualize test stability and performance.
+This project analyzes historical test execution data and identifies unstable test cases using Python and data analysis techniques. It provides an interactive dashboard to visualize test stability, execution history and performance.
 
 ## 2. Objectives
 
 - Identify flaky and stable test cases.
-- Calculate flakiness scores.
+- Calculate flakiness scores and pass rates.
 - Analyze test execution results.
-- Monitor module-wise stability.
+- Monitor module-wise stability and failures.
+- Generate smart insights about test reliability.
 - Visualize testing metrics through an interactive dashboard.
-- Improve understanding of software testing reliability.
+- Generate downloadable PDF analysis reports.
 
 ## 3. Technologies Used
 
-- Python – Core programming language.
-- Pandas – Data processing and analysis.
-- NumPy – Numerical operations.
-- Streamlit – Interactive dashboard development.
-- Plotly – Data visualization.
-- Pytest – Automated testing.
-- Git and GitHub – Version control and project hosting.
+- **Python** – Core programming language.
+- **Pandas** – Data processing and analysis.
+- **NumPy** – Numerical operations.
+- **Streamlit** – Interactive dashboard development.
+- **Plotly** – Data visualization.
+- **Pytest** – Automated testing.
+- **ReportLab** – PDF report generation.
+- **Git and GitHub** – Version control and project hosting.
 
 ## 4. Project Structure
 
@@ -50,12 +52,18 @@ flaky-test-detector/
 
 ## 5. Key Features
 
-- Automatic detection of flaky tests.
-- Calculation of pass rate and flakiness score.
+- Automatic detection of flaky and stable tests.
+- Calculation of pass rates and flakiness scores.
 - Identification of top flaky tests.
-- Module-wise stability analysis.
-- Interactive Streamlit dashboard.
-- Automated testing using Pytest.
+- Interactive Streamlit analytics dashboard.
+- Module-wise stability and failure analysis.
+- Smart Insights for identifying important testing patterns.
+- Test Reliability Ranking based on execution results.
+- Test Execution History with execution analysis.
+- Interactive charts and visualizations using Plotly.
+- CSV file upload and filtered data export.
+- Downloadable PDF analysis reports using ReportLab.
+- Sidebar filters for analyzing test results.
 
 ## 6. Working Methodology
 
@@ -64,14 +72,17 @@ flaky-test-detector/
 3. Test results are grouped based on test ID, test name and module.
 4. Tests having both Pass and Fail results are identified as flaky.
 5. Flakiness scores and pass rates are calculated.
-6. Summary metrics are displayed through the Streamlit dashboard.
+6. Module-wise failure and stability metrics are analyzed.
+7. Smart insights and reliability rankings are generated.
+8. Test execution history is displayed through interactive visualizations.
+9. Analysis results can be downloaded as CSV and PDF reports.
 
 ## 7. Installation and Execution
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/vineethavinod4044-commits/flaky-test-detector.git
 ```
 
 ### Step 2: Navigate to the project
@@ -106,6 +117,8 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
+The dashboard will open in your browser.
+
 ## 8. Automated Testing
 
 The project uses Pytest to verify the flaky-test detection logic.
@@ -116,20 +129,29 @@ Run the following command:
 python -m pytest tests/test_flaky_detector.py -v
 ```
 
-Current test results: 6 test cases passed successfully.
+**Test Results:** 6 test cases passed successfully.
 
 ## 9. Expected Outcome
 
-The application provides an interactive view of test execution reliability by identifying flaky tests, calculating stability metrics and presenting analytical results through a dashboard.
+The application provides an interactive view of test execution reliability by identifying flaky tests, calculating stability metrics, analyzing execution history and presenting analytical results through a dashboard.
+
+Users can also generate PDF reports to download and review their test analysis.
 
 ## 10. Conclusion
 
-The Flaky Test Detector & Analytics Dashboard demonstrates how Python-based data analysis can be applied to software testing. It helps identify inconsistent test behaviour, analyze execution history and understand module-wise stability through visual representations.
+The Flaky Test Detector & Analytics Dashboard demonstrates how Python-based data analysis can be applied to software testing.
+
+It helps identify inconsistent test behaviour, analyze execution history, understand module-wise stability and generate reports through an interactive dashboard.
 
 ## 11. Future Enhancements
 
 - Integration with real-time testing frameworks.
 - Support for larger historical datasets.
-- Advanced flaky-test prediction techniques.
-- Automated test reports.
+- Advanced machine learning-based flaky-test prediction.
+- Integration with CI/CD pipelines.
+- Automated test result monitoring.
 - Additional dashboard visualizations.
+
+---
+
+**Developed using Python, Streamlit, Pandas, Plotly and ReportLab.**
