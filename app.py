@@ -2,6 +2,12 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from io import BytesIO
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 # ==========================================
 # 1. PAGE CONFIGURATION
@@ -546,17 +552,6 @@ else:
     st.info("No results available to download.")
 
 # ==========================================
-# 14. FOOTER
-# ==========================================
-
-st.divider()
-
-st.caption(
-    "🧪 Flaky Test Detector & Analytics Dashboard "
-    "| Built using Python, Streamlit, Pandas and Plotly"
-)
-
-# ==========================================
 # TEST RELIABILITY RANKING
 # ==========================================
 
@@ -839,3 +834,125 @@ else:
         "No test execution history available "
         "for the selected filters."
     )
+
+
+# ==========================================
+# PDF REPORT GENERATION
+# ==========================================
+
+def generate_pdf_report(report_data):
+    """Create a PDF report from the currently filtered test summary."""
+    buffer = BytesIO()
+    document = SimpleDocTemplate(
+        buffer,
+        pagesize=A4,
+        rightMargin=35,
+        leftMargin=35,
+        topMargin=40,
+        bottomMargin=40
+    )
+
+    styles = getSampleStyleSheet()
+    elements = []
+
+    elements.append(
+        Paragraph("Flaky Test Detector - Analysis Report", styles["Title"])
+    )
+    elements.append(Spacer(1, 12))
+    elements.append(
+        Paragraph(
+            "Report generated from the currently selected dashboard data.",
+            styles["Normal"]
+        )
+    )
+    elements.append(Spacer(1, 16))
+
+    total_tests_report = len(report_data)
+    flaky_tests_report = int(report_data["is_flaky"].sum())
+    stable_tests_report = total_tests_report - flaky_tests_report
+    total_executions_report = int(report_data["total_runs"].sum())
+    total_failures_report = int(report_data["fail_count"].sum())
+    total_passes_report = int(report_data["pass_count"].sum())
+
+    summary_rows = [
+        ["Metric", "Value"],
+        ["Total tests", str(total_tests_report)],
+        ["Flaky tests", str(flaky_tests_report)],
+        ["Stable tests", str(stable_tests_report)],
+        ["Total executions", str(total_executions_report)],
+        ["Passed executions", str(total_passes_report)],
+        ["Failed executions", str(total_failures_report)]
+    ]
+
+    summary_table = Table(summary_rows, colWidths=[230, 230], repeatRows=1)
+    summary_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#243B64")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 7),
+        ("ALIGN", (1, 1), (1, -1), "CENTER")
+    ]))
+    elements.append(summary_table)
+    elements.append(Spacer(1, 18))
+    elements.append(Paragraph("Test-wise Results", styles["Heading2"]))
+    elements.append(Spacer(1, 8))
+
+    table_rows = [[
+        "Test Name", "Module", "Runs", "Pass", "Fail", "Flaky"
+    ]]
+
+    for _, row in report_data.iterrows():
+        table_rows.append([
+            str(row["test_name"])[:32],
+            str(row["module"])[:22],
+            str(int(row["total_runs"])),
+            str(int(row["pass_count"])),
+            str(int(row["fail_count"])),
+            "Yes" if bool(row["is_flaky"]) else "No"
+        ])
+
+    results_table = Table(
+        table_rows,
+        colWidths=[135, 100, 45, 45, 45, 45],
+        repeatRows=1
+    )
+    results_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#243B64")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 5),
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
+    ]))
+    elements.append(results_table)
+
+    document.build(elements)
+    buffer.seek(0)
+    return buffer.getvalue()
+
+
+st.divider()
+st.header("📄 Download PDF Report")
+
+if not filtered.empty:
+    pdf_data = generate_pdf_report(filtered)
+
+    st.download_button(
+        label="📥 Download Test Analysis PDF",
+        data=pdf_data,
+        file_name="Flaky_Test_Analysis_Report.pdf",
+        mime="application/pdf"
+    )
+else:
+    st.info("No filtered test data available for the PDF report.")
+
+
+# ==========================================
+# FOOTER
+# ==========================================
+
+st.divider()
+st.caption(
+    "🧪 Flaky Test Detector & Analytics Dashboard "
+    "| Built using Python, Streamlit, Pandas, Plotly and ReportLab"
+)
