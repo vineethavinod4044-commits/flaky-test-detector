@@ -557,6 +557,131 @@ st.caption(
 )
 
 # ==========================================
+# TEST RELIABILITY RANKING
+# ==========================================
+
+st.divider()
+st.header("🏆 Test Reliability Ranking")
+
+if not summary.empty:
+
+    ranking = summary.copy()
+
+    ranking["Pass Rate (%)"] = (
+        ranking["pass_count"] / ranking["total_runs"] * 100
+    ).round(2)
+
+    ranking["Failure Rate (%)"] = (
+        ranking["fail_count"] / ranking["total_runs"] * 100
+    ).round(2)
+
+    ranking["Reliability Status"] = ranking.apply(
+        lambda row:
+            "Flaky" if row["is_flaky"]
+            else "Stable - Passed" if row["pass_count"] > 0
+            else "Stable - Failed",
+        axis=1
+    )
+
+    ranking = ranking.sort_values(
+        "Pass Rate (%)", ascending=False
+    )
+
+    st.dataframe(
+        ranking[
+            [
+                "test_name",
+                "Pass Rate (%)",
+                "Failure Rate (%)",
+                "Reliability Status"
+            ]
+        ],
+        use_container_width=True,
+        hide_index=True
+    )
+
+else:
+    st.info("No test data available for ranking.")
+
+# ==========================================
+# FAILURE SUMMARY BY MODULE
+# ==========================================
+
+st.divider()
+st.header("⚠️ Module-wise Failure Summary")
+
+if not summary.empty:
+
+    failure_summary = (
+        summary.groupby("module")
+        .agg(
+            Total_Tests=("test_id", "count"),
+            Failed_Executions=("fail_count", "sum"),
+            Flaky_Tests=("is_flaky", "sum")
+        )
+        .reset_index()
+        .sort_values("Failed_Executions", ascending=False)
+    )
+
+    st.dataframe(
+        failure_summary,
+        use_container_width=True,
+        hide_index=True
+    )
+
+else:
+    st.info("No test data available.")
+
+# ==========================================
+# SMART INSIGHTS
+# ==========================================
+
+st.divider()
+st.header("🧠 Smart Insights")
+
+if not summary.empty:
+
+    most_flaky = summary.sort_values(
+        "flakiness_score", ascending=False
+    ).iloc[0]
+
+    st.subheader("🔍 Dashboard Findings")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.info(
+            f"Most Flaky Test: {most_flaky['test_name']}"
+        )
+
+    with col2:
+        st.warning(
+            f"Flakiness Score: {most_flaky['flakiness_score']:.2f}%"
+        )
+
+    flaky_count = len(
+        summary[summary["is_flaky"] == True]
+    )
+
+    stable_count = len(
+        summary[summary["is_flaky"] == False]
+    )
+
+    st.write(f"✅ Stable Tests: {stable_count}")
+    st.write(f"⚠️ Flaky Tests: {flaky_count}")
+
+    if flaky_count == 0:
+        st.success("All tests are stable!")
+    else:
+        st.warning(
+            "Some tests show inconsistent results. "
+            "Review the flaky tests."
+        )
+
+else:
+    st.info("No test data available for insights.")
+
+# ==========================================
 # 14. TEST EXECUTION HISTORY
 # ==========================================
 
